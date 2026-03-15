@@ -1,3 +1,9 @@
+// accum("abcd") -> "A-Bb-Ccc-Dddd"
+// accum("RqaEzty") -> "R-Qq-Aaa-Eeee-Zzzzz-Tttttt-Yyyyyyy"
+// accum("cwAt") -> "C-Ww-Aaa-Tttt"
+
+let tests = ["abcd", "RqaEzty", "cwAt", "Dino"];
+
 function accum(s) {
   let chars = s.split("");
 
@@ -7,6 +13,10 @@ function accum(s) {
 
     chars[i] = firstChar + repeatedChars;
   }
-  return chars;
+  return chars.join("-");
 }
-console.log(accum("Dino"));
+
+tests.forEach((test) => {
+  const testResult = accum(test);
+  console.log(`Example (${test}) result: ${testResult}\n`);
+});
